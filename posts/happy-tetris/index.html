@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="距离《开心四则运算》上线已经过去一年多，过去一年里，有过一些想法，也做了几款小程序，但最终都半途而废。 有一天突然想做一款小游戏，也算是弥补职业生涯里没做过游戏的缺憾。 现在有AI编码的加持，开发难度大大降低了，所以才有了《开心经典方块》这款小游戏。  不知道有没有人和我一样，小时候捧着山寨掌机，一玩俄罗斯方块就停不下来。 那时候穷，一台掌机几个人轮流玩，大家蹲在石头堆上，目不转睛盯着掌机，心想什">
+<meta property="og:type" content="article">
+<meta property="og:title" content="开心经典方块">
+<meta property="og:url" content="http://xiamianyu.github.io/posts/happy-tetris/index.html">
+<meta property="og:site_name" content="夏眠鱼">
+<meta property="og:description" content="距离《开心四则运算》上线已经过去一年多，过去一年里，有过一些想法，也做了几款小程序，但最终都半途而废。 有一天突然想做一款小游戏，也算是弥补职业生涯里没做过游戏的缺憾。 现在有AI编码的加持，开发难度大大降低了，所以才有了《开心经典方块》这款小游戏。  不知道有没有人和我一样，小时候捧着山寨掌机，一玩俄罗斯方块就停不下来。 那时候穷，一台掌机几个人轮流玩，大家蹲在石头堆上，目不转睛盯着掌机，心想什">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xiamianyu.github.io/images/tetris-skin.webp">
+<meta property="og:image" content="http://xiamianyu.github.io/images/tetris-code.webp">
+<meta property="article:published_time" content="2026-12-15T10:03:03.000Z">
+<meta property="article:modified_time" content="2026-12-15T03:36:27.465Z">
+<meta property="article:author" content="夏眠鱼">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xiamianyu.github.io/images/tetris-skin.webp">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>开心经典方块</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+
+	<!-- mathjax -->
+	
+		<script type="text/x-mathjax-config">
+		  MathJax.Hub.Config({
+			tex2jax: {
+			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+			  inlineMath: [['$','$']]
+			}
+		  });
+		</script>
+		<script src="/lib/mathjax/latest.js?config=TeX-MML-AM_CHTML" async></script>
+	
+	
+	<!-- mermaid -->
+	
+		<script>
+		  window.__mermaidInitConfig = {
+			theme: 'default'
+		  };
+		</script>
+		<script src="/lib/mermaid/11.12.0/mermaid.min.js" defer onload="try{if(window.mermaid){ mermaid.initialize(window.__mermaidInitConfig); }}catch(e){}"></script>
+	
+
+  <!-- fancybox css -->
+  
+    <link rel="preload" href="/lib/fancybox/fancybox.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/lib/fancybox/fancybox.min.css"></noscript>
+  
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="夏眠鱼" type="application/atom+xml">
+</head>
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" aria-label="顶部" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/categories/">分类</a></li><!--
+     --><!--
+       --><li><a href="/search/">搜索</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     -->
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="下一篇" href="/posts/years-in-henghe/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="返回顶部" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">上一篇</span>
+      <span id="i-next" class="info" style="display:none;">下一篇</span>
+      <span id="i-top" class="info" style="display:none;">返回顶部</span>
+    </span>
+    <br/>
+    
+    
+  </span>
+</div>
+
+    
+    <div class="content index py4 ">
+        
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle p-name" itemprop="name headline">
+        开心经典方块
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <a href="/" class="p-name" itemprop="name">夏眠鱼</a>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-12-15T10:03:03.000Z" class="dt-published" itemprop="datePublished">2026/12/15</time>
+        
+      
+    </div>
+
+
+      
+    <div class="article-category">
+        <i class="fa-solid fa-archive"></i>
+        <a class="category-link" href="/categories/min-program/">min-program</a>
+    </div>
+
+
+      
+
+    </div>
+  </header>
+  
+
+  <div class="content e-content" itemprop="articleBody">
+    <p>距离<a href="/posts/happy-calc/">《开心四则运算》</a>上线已经过去一年多，过去一年里，有过一些想法，也做了几款小程序，但最终都半途而废。</p>
+<p>有一天突然想做一款小游戏，也算是弥补职业生涯里没做过游戏的缺憾。</p>
+<p>现在有AI编码的加持，开发难度大大降低了，所以才有了《开心经典方块》这款小游戏。</p>
+<p><a href="/images/tetris-skin.webp" data-fancybox="gallery" data-caption="tetris-skin"><img src="/images/tetris-skin.webp" alt="tetris-skin"></a></p>
+<p>不知道有没有人和我一样，小时候捧着山寨掌机，一玩俄罗斯方块就停不下来。</p>
+<p>那时候穷，一台掌机几个人轮流玩，大家蹲在石头堆上，目不转睛盯着掌机，心想什么时候轮到自己。</p>
+<p>长大后一直想把这份回忆做出来，业余时间一点点敲代码、调手感、磨界面，从方块的下落速度到消行的音效，反复改了很多版。</p>
+<p>如今我把它复刻出来了，随时可以重温童年手感，特别是8090的朋友们，你们一定很熟悉吧～</p>
+<p>上线当天用户破两百，女性占一半以上，出乎我的意料，看来单机经典游戏还是不过时。</p>
+<p>操作按钮的底部比较空，一直想放点什么，天马行空想了一遍，改了无数次稿，始终不满意。</p>
+<p>有一天突然开窍了，为何不把家里小朋友喜欢的小黄鸭、星球、云朵和飞船融合成涂鸦？你还别说，做出的效果还真不错～</p>
+<p>单一的黄色容易审美疲劳，追加了蓝色、红色和黑色。本来还有几个颜色的，但我觉得这几个颜色比较耐看。</p>
+<p>后来应网友的要求，追加了赛博朋克和GameBoy两款皮肤。</p>
+<p>最后我还把LOGO重新设计了，把小黄鸭、星球、云朵和飞船融合进来，再做成油画风，有点惊艳到我了！</p>
+<p>今年快过完了，又是两手空空的一年，好在自己的第一款小游戏上线了，微信扫码立即体验：</p>
+<p><a href="/images/tetris-code.webp" data-fancybox="gallery" data-caption="tetris-code"><img src="/images/tetris-code.webp" alt="tetris-code"></a></p>
+
+  </div>
+</article>
+
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+        
+          <li><a href="/">首页</a></li>
+        
+          <li><a href="/archives/">归档</a></li>
+        
+          <li><a href="/categories/">分类</a></li>
+        
+          <li><a href="/search/">搜索</a></li>
+        
+          <li><a href="/about/">关于</a></li>
+        
+      </ul>
+    </div>
+
+    
+    
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> 菜单</a>
+        
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> 返回顶部</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2016-2026
+    夏眠鱼
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a href="/categories/">分类</a></li><!--
+     --><!--
+       --><li><a href="/search/">搜索</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+ 
+  <link
+    rel="preload"
+    href="/lib/font-awesome/css/all.min.css"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript
+    ><link
+      rel="stylesheet"
+      href="/lib/font-awesome/css/all.min.css"
+  /></noscript>
+
+
+    <!-- jquery -->
+
+  
+<script src="/lib/jquery/jquery.min.js"></script>
+
+
+
+
+
+<!-- clipboard -->
+
+  
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"复制到粘贴板！\">";
+    btn += '<i class="fa-regular fa-clone"></i>';
+    btn += '</span>';
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "复制成功！");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+<!-- fancybox js -->
+
+  <script src="/lib/fancybox/fancybox.umd.min.js" defer></script>
+
+</body>
+</html>
